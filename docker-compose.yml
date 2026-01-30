@@ -1,0 +1,17 @@
+services:
+  api:
+    image: openbankproject/obp-base:latest
+    ports:
+      - "8090:8080"
+    restart: unless-stopped
+    environment:
+      OBP_API_HOSTNAME: "http://localhost:8090"
+      OBP_WEBUI_API_EXPLORER_URL: "http://localhost:8092"
+
+  api-explorer:
+    image: openbankproject/api-explorer-ii-nginx:latest
+    ports:
+      - "8092:80"
+    restart: unless-stopped
+    environment:
+      VITE_OBP_API_HOST: "http://localhost:8090"
